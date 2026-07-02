@@ -1,0 +1,2203 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  file.svg
+  globe.svg
+  next.svg
+  vercel.svg
+  window.svg
+src/
+  app/
+    apple-icon.tsx
+    favicon.ico
+    globals.css
+    icon.tsx
+    layout.tsx
+    opengraph-image.tsx
+    page.tsx
+    twitter-image.tsx
+  components/
+    AgentStatus.tsx
+    ChatInput.tsx
+    ChatMessage.tsx
+    DownloadProgress.tsx
+    GemAvatar.tsx
+    ModelManager.tsx
+    ThemeToggle.tsx
+  lib/
+    conversationTrim.ts
+    modelStorage.ts
+    searchContext.ts
+    suppressLiteRtLogs.ts
+    theme.ts
+    webSearch.ts
+    webSearchUtils.ts
+.gitignore
+AGENTS.md
+CLAUDE.md
+eslint.config.mjs
+next.config.ts
+package.json
+pnpm-workspace.yaml
+postcss.config.mjs
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/app/apple-icon.tsx">
+import { ImageResponse } from "next/og";
+
+export const size = {
+  width: 180,
+  height: 180,
+};
+export const contentType = "image/png";
+
+export default function AppleIcon() {
+  return new ImageResponse(
+    <div
+      style={{
+        fontSize: 62,
+        background: "transparent",
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontWeight: 800,
+        fontFamily: "sans-serif",
+      }}
+    >
+      <div
+        style={{
+          backgroundImage: "linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)",
+          backgroundClip: "text",
+          color: "transparent",
+          display: "flex",
+          whiteSpace: "nowrap",
+          ...({
+            "-webkit-background-clip": "text",
+          } as React.CSSProperties),
+        }}
+      >
+        &lt;SB /&gt;
+      </div>
+    </div>,
+    {
+      ...size,
+    },
+  );
+}
+</file>
+
+<file path="src/app/icon.tsx">
+import { ImageResponse } from "next/og";
+
+export const size = {
+  width: 64,
+  height: 64,
+};
+export const contentType = "image/png";
+
+export default function Icon() {
+  return new ImageResponse(
+    <div
+      style={{
+        fontSize: 22,
+        background: "transparent",
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontWeight: 800,
+        fontFamily: "sans-serif",
+      }}
+    >
+      <div
+        style={{
+          backgroundImage: "linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)",
+          backgroundClip: "text",
+          color: "transparent",
+          display: "flex",
+          whiteSpace: "nowrap",
+          ...({
+            "-webkit-background-clip": "text",
+          } as React.CSSProperties),
+        }}
+      >
+        &lt;SB /&gt;
+      </div>
+    </div>,
+    {
+      ...size,
+    },
+  );
+}
+</file>
+
+<file path="src/app/opengraph-image.tsx">
+import { ImageResponse } from "next/og";
+
+export const alt = "Gemma — Local AI";
+export const size = {
+  width: 1200,
+  height: 630,
+};
+export const contentType = "image/png";
+
+export default function OpenGraphImage() {
+  return new ImageResponse(
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)",
+        fontFamily: "sans-serif",
+      }}
+    >
+      <div
+        style={{
+          fontSize: 128,
+          fontWeight: 800,
+          backgroundImage: "linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%)",
+          backgroundClip: "text",
+          color: "transparent",
+          display: "flex",
+          whiteSpace: "nowrap",
+          ...({
+            "-webkit-background-clip": "text",
+          } as React.CSSProperties),
+        }}
+      >
+        &lt;SB /&gt;
+      </div>
+      <div
+        style={{
+          marginTop: 32,
+          fontSize: 56,
+          fontWeight: 700,
+          color: "#f8fafc",
+          letterSpacing: "-0.02em",
+        }}
+      >
+        Gemma — Local AI
+      </div>
+      <div
+        style={{
+          marginTop: 16,
+          fontSize: 28,
+          color: "#94a3b8",
+          maxWidth: 800,
+          textAlign: "center",
+          lineHeight: 1.4,
+        }}
+      >
+        A Gemini-style chat interface powered by local Gemma on WebGPU
+      </div>
+    </div>,
+    {
+      ...size,
+    },
+  );
+}
+</file>
+
+<file path="src/app/twitter-image.tsx">
+export { default, alt, size, contentType } from "./opengraph-image";
+</file>
+
+<file path="src/components/AgentStatus.tsx">
+"use client";
+
+import { GemAvatar } from "./GemAvatar";
+
+export type AgentState =
+  | "idle"
+  | "thinking"
+  | "deciding"
+  | "searching"
+  | "composing";
+
+const STATUS_CONFIG: Record<
+  Exclude<AgentState, "idle">,
+  { label: string; sublabel?: string }
+> = {
+  thinking: { label: "Thinking", sublabel: "Processing your request" },
+  deciding: { label: "Deciding", sublabel: "Choosing the best approach" },
+  searching: { label: "Searching", sublabel: "Looking up information" },
+  composing: { label: "Composing", sublabel: "Writing your answer" },
+};
+
+type Props = {
+  state: Exclude<AgentState, "idle">;
+  searchQuery?: string;
+};
+
+export function AgentStatus({ state, searchQuery }: Props) {
+  const config = STATUS_CONFIG[state];
+  const sublabel =
+    state === "searching" && searchQuery
+      ? `"${searchQuery}"`
+      : config.sublabel;
+
+  return (
+    <div className="flex gap-3 items-start animate-fade-in">
+      <div className="mt-0.5">
+        <GemAvatar size="sm" />
+      </div>
+      <div className="flex flex-col gap-1.5 pt-0.5">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-medium text-gray-800 dark:text-gray-100 animate-pulse">
+            {config.label}
+          </span>
+          <ThinkingDots />
+        </div>
+        {sublabel && (
+          <p className="text-sm text-gray-500 dark:text-gray-400">{sublabel}</p>
+        )}
+        <div className="flex gap-1 mt-0.5">
+          {[0, 150, 300].map((delay) => (
+            <span
+              key={delay}
+              className="h-0.5 w-8 rounded-full bg-gradient-to-r from-blue-400 to-violet-400 animate-pulse"
+              style={{ animationDelay: `${delay}ms` }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ThinkingDots() {
+  return (
+    <span className="inline-flex items-center gap-0.5 h-4">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="size-1 rounded-full bg-violet-500 animate-bounce"
+          style={{ animationDelay: `${i * 150}ms` }}
+        />
+      ))}
+    </span>
+  );
+}
+</file>
+
+<file path="src/components/ChatInput.tsx">
+"use client";
+
+import type { AgentState } from "./AgentStatus";
+
+type Props = {
+  value: string;
+  onChange: (value: string) => void;
+  onSend: () => void;
+  disabled: boolean;
+  agentState: AgentState;
+  placeholder?: string;
+};
+
+export function ChatInput({
+  value,
+  onChange,
+  onSend,
+  disabled,
+  agentState,
+  placeholder = "Ask Gemma anything...",
+}: Props) {
+  const isBusy = agentState !== "idle";
+
+  return (
+    <div className="w-full max-w-3xl mx-auto px-4 pb-6">
+      <div
+        className={`flex items-center gap-2 rounded-full border bg-white dark:bg-gray-900 px-2 py-2 shadow-lg shadow-gray-200/50 dark:shadow-none transition-all ${
+          isBusy
+            ? "border-violet-200 dark:border-violet-800/50 opacity-80"
+            : "border-gray-200 dark:border-gray-700 focus-within:border-violet-300 dark:focus-within:border-violet-600 focus-within:ring-2 focus-within:ring-violet-100 dark:focus-within:ring-violet-900/30"
+        }`}
+      >
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              onSend();
+            }
+          }}
+          disabled={disabled || isBusy}
+          placeholder={isBusy ? "Gemma is responding..." : placeholder}
+          className="flex-1 bg-transparent px-4 py-2.5 text-[15px] text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 outline-none disabled:cursor-not-allowed"
+        />
+        <button
+          onClick={onSend}
+          disabled={disabled || isBusy || !value.trim()}
+          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 transition-all hover:scale-105 active:scale-95 disabled:bg-gray-200 dark:disabled:bg-gray-700 disabled:text-gray-400 disabled:scale-100 disabled:cursor-not-allowed"
+          aria-label="Send message"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-5"
+          >
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+      <p className="mt-3 text-center text-xs text-gray-400 dark:text-gray-500">
+        Runs locally on your device · No cloud required
+      </p>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/ChatMessage.tsx">
+"use client";
+
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { GemAvatar } from "./GemAvatar";
+
+const markdownClasses = [
+  "text-[15px] leading-relaxed text-gray-800 dark:text-gray-200",
+  "[&_p]:mb-3 [&_p:last-child]:mb-0",
+  "[&_h1]:text-xl [&_h1]:font-semibold [&_h1]:mb-2 [&_h1]:mt-4",
+  "[&_h2]:text-lg [&_h2]:font-semibold [&_h2]:mb-2 [&_h2]:mt-3",
+  "[&_h3]:text-base [&_h3]:font-semibold [&_h3]:mb-1.5 [&_h3]:mt-2",
+  "[&_strong]:font-semibold",
+  "[&_code]:bg-gray-100 [&_code]:dark:bg-gray-800 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_code]:text-sm [&_code]:font-mono",
+  "[&_pre]:bg-gray-900 [&_pre]:text-gray-100 [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_pre]:my-3 [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  "[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ul]:space-y-1",
+  "[&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_ol]:space-y-1",
+  "[&_li]:leading-relaxed",
+  "[&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:underline-offset-2",
+  "[&_blockquote]:border-l-4 [&_blockquote]:border-gray-300 [&_blockquote]:dark:border-gray-600 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-600 [&_blockquote]:dark:text-gray-400 [&_blockquote]:my-3",
+  "[&_table]:w-full [&_table]:my-3 [&_table]:text-sm [&_table]:border-collapse",
+  "[&_th]:border [&_th]:border-gray-200 [&_th]:dark:border-gray-700 [&_th]:px-3 [&_th]:py-2 [&_th]:bg-gray-50 [&_th]:dark:bg-gray-800 [&_th]:text-left [&_th]:font-medium",
+  "[&_td]:border [&_td]:border-gray-200 [&_td]:dark:border-gray-700 [&_td]:px-3 [&_td]:py-2",
+  "[&_hr]:my-4 [&_hr]:border-gray-200 [&_hr]:dark:border-gray-700",
+].join(" ");
+
+type Props = {
+  role: "user" | "assistant";
+  content: string;
+  isStreaming?: boolean;
+};
+
+export function ChatMessage({ role, content, isStreaming }: Props) {
+  if (role === "user") {
+    return (
+      <div className="flex justify-end animate-fade-in">
+        <div className="max-w-[85%] rounded-3xl bg-gray-100 dark:bg-gray-800 px-5 py-3 text-[15px] leading-relaxed text-gray-900 dark:text-gray-100">
+          {content}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex gap-3 items-start animate-fade-in">
+      <GemAvatar />
+      <div className="flex-1 min-w-0 pt-0.5">
+        <div className={markdownClasses}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
+          {isStreaming && (
+            <span className="inline-block w-0.5 h-4 bg-gray-800 dark:bg-gray-200 animate-pulse ml-0.5 align-middle" />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/DownloadProgress.tsx">
+type Props = {
+  progress: number;
+  received: number;
+  total: number | null;
+  onCancel: () => void;
+  isCancelling?: boolean;
+};
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  if (bytes < 1024 * 1024 * 1024)
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
+export function DownloadProgress({
+  progress,
+  received,
+  total,
+  onCancel,
+  isCancelling = false,
+}: Props) {
+  const hasTotal = total !== null && total > 0;
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in px-4">
+      <div className="mb-6">
+        <div className="size-16 rounded-full bg-gradient-to-br from-blue-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg mx-auto">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-8 animate-pulse"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M12 3v12M8 11l4 4 4-4" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+        </div>
+      </div>
+
+      <h2 className="text-xl font-medium text-gray-800 dark:text-gray-100 mb-1">
+        Downloading model
+      </h2>
+      <p className="text-sm text-gray-500 dark:text-gray-400 mb-8 max-w-sm">
+        Saving Gemma to your machine. This only happens once.
+      </p>
+
+      <div className="w-full max-w-md space-y-3">
+        <div className="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-800 overflow-hidden">
+          {hasTotal ? (
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500 transition-[width] duration-300 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          ) : (
+            <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-fuchsia-500 animate-slide" />
+          )}
+        </div>
+
+        <p className="text-sm text-gray-600 dark:text-gray-400 tabular-nums">
+          {hasTotal ? (
+            <>
+              <span className="font-medium text-gray-800 dark:text-gray-200">
+                {progress}%
+              </span>
+              {" · "}
+              {formatBytes(received)} / {formatBytes(total)}
+            </>
+          ) : (
+            <>{formatBytes(received)} downloaded</>
+          )}
+        </p>
+
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={isCancelling}
+          className="mt-4 rounded-full border border-gray-300 dark:border-gray-600 px-5 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isCancelling ? "Cancelling…" : "Cancel download"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export type DownloadState = {
+  progress: number;
+  received: number;
+  total: number | null;
+};
+</file>
+
+<file path="src/components/GemAvatar.tsx">
+type Props = {
+  size?: "sm" | "md";
+};
+
+export function GemAvatar({ size = "md" }: Props) {
+  const sizeClass = size === "sm" ? "size-7" : "size-8";
+  const iconClass = size === "sm" ? "size-3.5" : "size-4";
+
+  return (
+    <div
+      className={`${sizeClass} shrink-0 rounded-full bg-gradient-to-br from-blue-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-sm`}
+    >
+      <svg viewBox="0 0 24 24" className={iconClass} fill="currentColor">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/ModelManager.tsx">
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import {
+  type DownloadedModel,
+  formatModelSize,
+  getSavedModelDir,
+  listDownloadedModels,
+  deleteDownloadedModel,
+  requestModelDirAccess,
+} from "@/lib/modelStorage";
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  loadedModelFilename: string | null;
+  onModelDeleted: (filename: string) => void;
+};
+
+export function ModelManager({
+  open,
+  onClose,
+  loadedModelFilename,
+  onModelDeleted,
+}: Props) {
+  const [models, setModels] = useState<DownloadedModel[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+
+  const refreshModels = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const dirHandle = await getSavedModelDir();
+      if (!dirHandle) {
+        setModels([]);
+        return;
+      }
+
+      const granted = await requestModelDirAccess(dirHandle);
+      if (!granted) {
+        setError("Permission denied to access the model folder.");
+        setModels([]);
+        return;
+      }
+
+      setModels(await listDownloadedModels(dirHandle));
+    } catch (err) {
+      console.error(err);
+      setError("Could not read downloaded models.");
+      setModels([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (open) void refreshModels();
+  }, [open, refreshModels]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
+  const handleDelete = async (model: DownloadedModel) => {
+    const confirmed = window.confirm(
+      `Delete ${model.displayName}? This frees ${formatModelSize(model.size)} on disk.`,
+    );
+    if (!confirmed) return;
+
+    setDeleting(model.filename);
+    setError(null);
+
+    try {
+      const dirHandle = await getSavedModelDir();
+      if (!dirHandle) throw new Error("No model folder selected");
+
+      const granted = await requestModelDirAccess(dirHandle);
+      if (!granted) throw new Error("Permission denied");
+
+      await deleteDownloadedModel(dirHandle, model.filename);
+      onModelDeleted(model.filename);
+      await refreshModels();
+    } catch (err) {
+      console.error(err);
+      setError("Failed to delete model.");
+    } finally {
+      setDeleting(null);
+    }
+  };
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <button
+        type="button"
+        aria-label="Close model manager"
+        className="absolute inset-0 bg-black/40"
+        onClick={onClose}
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="model-manager-title"
+        className="relative w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-xl"
+      >
+        <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 px-5 py-4">
+          <div>
+            <h2
+              id="model-manager-title"
+              className="text-base font-semibold text-gray-900 dark:text-gray-100"
+            >
+              Downloaded models
+            </h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              Models saved in your selected folder
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-full p-2 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="size-4"
+              aria-hidden
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="px-5 py-4">
+          {loading ? (
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Loading models...
+            </p>
+          ) : models.length === 0 ? (
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              No downloaded models yet. Use Set up model to download one.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {models.map((model) => {
+                const isLoaded = loadedModelFilename === model.filename;
+                const isDeleting = deleting === model.filename;
+
+                return (
+                  <li
+                    key={model.filename}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
+                        {model.displayName}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                        {formatModelSize(model.size)}
+                        {isLoaded ? " · Loaded" : ""}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleDelete(model)}
+                      disabled={isDeleting}
+                      className="shrink-0 rounded-full border border-red-200 dark:border-red-900/50 px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors disabled:opacity-50"
+                    >
+                      {isDeleting ? "Deleting..." : "Delete"}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          {error && (
+            <p className="mt-3 text-sm text-red-600 dark:text-red-400">
+              {error}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/ThemeToggle.tsx">
+"use client";
+
+import { useState } from "react";
+import { applyTheme, getResolvedTheme, type Theme } from "@/lib/theme";
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "light";
+    return getResolvedTheme();
+  });
+
+  const toggle = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    applyTheme(next);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className="fixed bottom-6 right-6 z-50 flex size-11 items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 shadow-lg shadow-gray-200/60 dark:shadow-none hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+    >
+      {theme === "dark" ? (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+          aria-hidden
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      ) : (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+          aria-hidden
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      )}
+    </button>
+  );
+}
+</file>
+
+<file path="src/lib/conversationTrim.ts">
+import type { Conversation, Engine } from "@litert-lm/core";
+import { MAX_HISTORY_TURNS_BEFORE_SEARCH } from "@/lib/searchContext";
+
+export async function trimConversationForSearch(
+  engine: Engine,
+  conversation: Conversation,
+): Promise<Conversation> {
+  const history = conversation.getHistory();
+  const systemMessages = history.filter((message) => message.role === "system");
+  const dialogue = history.filter((message) => message.role !== "system");
+  const maxMessages = MAX_HISTORY_TURNS_BEFORE_SEARCH * 2;
+
+  if (dialogue.length <= maxMessages) {
+    return conversation;
+  }
+
+  const trimmedDialogue = dialogue.slice(-maxMessages);
+  await conversation.delete();
+
+  return engine.createConversation({
+    preface: {
+      messages: [...systemMessages, ...trimmedDialogue],
+    },
+  });
+}
+</file>
+
+<file path="src/lib/modelStorage.ts">
+import { get } from "idb-keyval";
+
+export const MODEL_DIR_KEY = "gemma-model-dir";
+export const MODEL_FILENAME = "gemma-4-E2B.litertlm";
+export const MODEL_URL =
+  "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it-web.litertlm";
+
+type WritableDirectoryHandle = FileSystemDirectoryHandle & {
+  requestPermission: (options: {
+    mode: "read" | "readwrite";
+  }) => Promise<PermissionState>;
+  values: () => AsyncIterableIterator<FileSystemHandle>;
+};
+
+export type DownloadedModel = {
+  filename: string;
+  displayName: string;
+  size: number;
+};
+
+export function formatModelSize(bytes: number): string {
+  if (bytes === 0) return "0 B";
+  const units = ["B", "KB", "MB", "GB"];
+  const index = Math.min(
+    Math.floor(Math.log(bytes) / Math.log(1024)),
+    units.length - 1,
+  );
+  const value = bytes / 1024 ** index;
+  return `${value >= 10 || index === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[index]}`;
+}
+
+export function formatModelName(filename: string): string {
+  return filename
+    .replace(/\.litertlm$/i, "")
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+export async function getSavedModelDir(): Promise<FileSystemDirectoryHandle | null> {
+  const dirHandle = await get<FileSystemDirectoryHandle>(MODEL_DIR_KEY);
+  return dirHandle ?? null;
+}
+
+export async function requestModelDirAccess(
+  dirHandle: FileSystemDirectoryHandle,
+): Promise<boolean> {
+  const permission = await (
+    dirHandle as WritableDirectoryHandle
+  ).requestPermission({ mode: "readwrite" });
+  return permission === "granted";
+}
+
+export async function listDownloadedModels(
+  dirHandle: FileSystemDirectoryHandle,
+): Promise<DownloadedModel[]> {
+  const models: DownloadedModel[] = [];
+
+  for await (const handle of (dirHandle as WritableDirectoryHandle).values()) {
+    if (handle.kind !== "file") continue;
+
+    const name = handle.name;
+    if (!name.endsWith(".litertlm")) continue;
+
+    const file = await (handle as FileSystemFileHandle).getFile();
+    if (file.size === 0) continue;
+
+    models.push({
+      filename: name,
+      displayName: formatModelName(name),
+      size: file.size,
+    });
+  }
+
+  return models.sort((a, b) => a.displayName.localeCompare(b.displayName));
+}
+
+export async function deleteDownloadedModel(
+  dirHandle: FileSystemDirectoryHandle,
+  filename: string,
+): Promise<void> {
+  await dirHandle.removeEntry(filename);
+}
+</file>
+
+<file path="src/lib/searchContext.ts">
+export const SEARCH_SNIPPET_MAX_CHARS = 280;
+export const SEARCH_MAX_SOURCES = 3;
+export const SEARCH_RESULT_MAX_CHARS = 2000;
+export const SEARCH_PROMPT_MAX_CHARS = 2500;
+export const SEARCH_RETRY_MAX_CHARS = 800;
+export const MAX_HISTORY_TURNS_BEFORE_SEARCH = 2;
+
+export function truncateText(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text;
+  return `${text.slice(0, maxChars - 1).trimEnd()}…`;
+}
+
+export function extractAnswerOnly(searchResults: string): string | null {
+  const match = searchResults.match(/^Summary:\s*(.+)$/m);
+  return match?.[1]?.trim() ?? null;
+}
+
+export function buildSearchPrompt(userText: string, searchResults: string): string {
+  const compactResults = truncateText(searchResults, SEARCH_RESULT_MAX_CHARS);
+  const prompt = [
+    `The user asked: "${userText}"`,
+    "",
+    "Web search results:",
+    compactResults,
+    "",
+    "Answer the user's question directly using this data. Do not say you lack access to real-time information.",
+  ].join("\n");
+
+  return truncateText(prompt, SEARCH_PROMPT_MAX_CHARS);
+}
+
+export function buildSearchFallback(userText: string, searchResults: string): string {
+  const summary = extractAnswerOnly(searchResults);
+  if (summary) return summary;
+
+  if (/no web results found/i.test(searchResults)) {
+    return `I searched the web but couldn't find reliable results for: "${userText}". Try rephrasing your question.`;
+  }
+
+  return `I found this from a web search:\n\n${truncateText(searchResults, 1200)}`;
+}
+
+export function isLikelyContextLimitError(err: unknown): boolean {
+  const message = err instanceof Error ? err.message : String(err);
+  return /too many tokens/i.test(message);
+}
+</file>
+
+<file path="src/lib/suppressLiteRtLogs.ts">
+const LITERT_LOG_PATTERNS = [
+  /\[environment\.cc:/i,
+  /\[npu_registry\.cc:/i,
+  /\[gpu_registry\.cc:/i,
+  /\[cpu_registry\.cc:/i,
+  /\[accelerator_registry\.cc:/i,
+  /mel_filterbank\.cc:/i,
+  /litertlm_wasm_internal\.js/i,
+  /RegisterAccelerator:/i,
+  /accelerator registered/i,
+  /Creating LiteRT environment/i,
+];
+
+function shouldSuppressLiteRtLog(args: unknown[]): boolean {
+  const text = args.map((arg) => String(arg)).join(" ");
+  return LITERT_LOG_PATTERNS.some((pattern) => pattern.test(text));
+}
+
+export function installLiteRtLogFilter(): () => void {
+  if (typeof window === "undefined") return () => {};
+
+  const methods = ["log", "info", "warn"] as const;
+  const originals = new Map<
+    (typeof methods)[number],
+    (...args: unknown[]) => void
+  >();
+
+  for (const method of methods) {
+    const original = console[method].bind(console);
+    originals.set(method, original);
+    console[method] = (...args: unknown[]) => {
+      if (shouldSuppressLiteRtLog(args)) return;
+      original(...args);
+    };
+  }
+
+  return () => {
+    for (const method of methods) {
+      const original = originals.get(method);
+      if (original) console[method] = original;
+    }
+  };
+}
+</file>
+
+<file path="src/lib/theme.ts">
+export const THEME_STORAGE_KEY = "gemma-theme";
+
+export type Theme = "light" | "dark";
+
+export function applyTheme(theme: Theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  localStorage.setItem(THEME_STORAGE_KEY, theme);
+}
+
+export function readStoredTheme(): Theme | null {
+  const stored = localStorage.getItem(THEME_STORAGE_KEY);
+  if (stored === "light" || stored === "dark") return stored;
+  return null;
+}
+
+export function getResolvedTheme(): Theme {
+  const stored = readStoredTheme();
+  if (stored) return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})();`;
+</file>
+
+<file path="src/lib/webSearch.ts">
+"use server";
+
+import {
+  SEARCH_MAX_SOURCES,
+  SEARCH_SNIPPET_MAX_CHARS,
+  truncateText,
+} from "@/lib/searchContext";
+
+type TavilyResult = {
+  title: string;
+  url: string;
+  content: string;
+};
+
+type TavilySearchResponse = {
+  query: string;
+  answer?: string | null;
+  results: TavilyResult[];
+};
+
+function compactSnippet(content: string): string {
+  const trimmed = content.trim();
+  if (!trimmed) return "";
+
+  if (trimmed.startsWith("{") && trimmed.length > 200) {
+    const tempMatch = trimmed.match(/'temp_c':\s*([\d.]+)/);
+    const conditionMatch = trimmed.match(/'text':\s*'([^']+)'/);
+    const humidityMatch = trimmed.match(/'humidity':\s*(\d+)/);
+
+    if (tempMatch || conditionMatch) {
+      const parts: string[] = [];
+      if (tempMatch) parts.push(`${tempMatch[1]}°C`);
+      if (conditionMatch) parts.push(conditionMatch[1]);
+      if (humidityMatch) parts.push(`${humidityMatch[1]}% humidity`);
+      return parts.join(", ");
+    }
+
+    return truncateText(trimmed, 120);
+  }
+
+  return truncateText(trimmed, SEARCH_SNIPPET_MAX_CHARS);
+}
+
+function formatSearchResults(data: TavilySearchResponse): string {
+  const sections: string[] = [];
+
+  if (data.answer?.trim()) {
+    sections.push(`Summary: ${data.answer.trim()}`);
+
+    if (data.results?.length) {
+      const citations = data.results
+        .slice(0, 2)
+        .map((result, index) => `${index + 1}. ${result.title} — ${result.url}`)
+        .join("\n");
+      sections.push(`Sources:\n${citations}`);
+    }
+
+    return sections.join("\n\n");
+  }
+
+  if (data.results?.length) {
+    const snippets = data.results
+      .slice(0, SEARCH_MAX_SOURCES)
+      .map((result, index) => {
+        const snippet = compactSnippet(result.content);
+        const lines = [`${index + 1}. ${result.title}`, `   ${result.url}`];
+        if (snippet) lines.push(`   ${snippet}`);
+        return lines.join("\n");
+      })
+      .join("\n\n");
+
+    sections.push(`Sources:\n${snippets}`);
+  }
+
+  if (sections.length === 0) {
+    return `No web results found for "${data.query}".`;
+  }
+
+  return sections.join("\n\n");
+}
+
+async function fetchTavily(query: string): Promise<string> {
+  const apiKey = process.env.TAVILY_API_KEY;
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+
+  if (apiKey) {
+    headers.Authorization = `Bearer ${apiKey}`;
+  } else {
+    headers["X-Tavily-Access-Mode"] = "keyless";
+  }
+
+  const res = await fetch("https://api.tavily.com/search", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      query,
+      search_depth: "basic",
+      max_results: SEARCH_MAX_SOURCES,
+      include_answer: "basic",
+    }),
+  });
+
+  if (!res.ok) {
+    if (res.status === 429) {
+      return "Web search rate limit reached. Set TAVILY_API_KEY for 1,000 free searches per month at https://tavily.com.";
+    }
+    const detail = await res.text().catch(() => "");
+    return `Web search failed (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ""}.`;
+  }
+
+  const data = (await res.json()) as TavilySearchResponse;
+  return formatSearchResults(data);
+}
+
+export async function executeWebSearch(query: string): Promise<string> {
+  return fetchTavily(query);
+}
+</file>
+
+<file path="src/lib/webSearchUtils.ts">
+const REALTIME_PATTERNS = [
+  /\b(weather|forecast|temperature|humidity|rain|snow)\b/i,
+  /\b(today|tonight|tomorrow|right now|currently|this week)\b/i,
+  /\b(latest|current|live|real[- ]?time)\b/i,
+  /\b(news|headlines|stock|score|exchange rate|price of)\b/i,
+  /\bsearch (for|the web|online)\b/i,
+];
+
+export function needsWebSearch(text: string): boolean {
+  return REALTIME_PATTERNS.some((pattern) => pattern.test(text));
+}
+
+export function buildSearchQuery(userText: string): string {
+  return userText
+    .replace(/^search for\s+/i, "")
+    .replace(/\.$/, "")
+    .trim();
+}
+</file>
+
+<file path="public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path="src/app/globals.css">
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fafafa;
+  --foreground: #171717;
+}
+
+.dark {
+  --background: #0f0f0f;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --animate-fade-in: fade-in 0.35s ease-out forwards;
+  --animate-slide: slide 1.2s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+</file>
+
+<file path="src/app/layout.tsx">
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const siteDescription =
+  "A Gemini-style chat interface powered by local Gemma on WebGPU";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000"),
+  ),
+  title: {
+    default: "Gemma — Local AI",
+    template: "%s | Gemma",
+  },
+  description: siteDescription,
+  applicationName: "Gemma",
+  icons: {
+    icon: "/icon",
+    apple: "/apple-icon",
+  },
+  openGraph: {
+    title: "Gemma — Local AI",
+    description: siteDescription,
+    type: "website",
+    siteName: "Gemma",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gemma — Local AI",
+    description: siteDescription,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: THEME_INIT_SCRIPT,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <ThemeToggle />
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="src/app/page.tsx">
+"use client";
+
+import { useState, useRef, useEffect, useCallback } from "react";
+import {
+  Engine,
+  type Conversation,
+  type Message as LlmMessage,
+} from "@litert-lm/core";
+import { get, set } from "idb-keyval";
+import { AgentStatus, type AgentState } from "@/components/AgentStatus";
+import { ChatMessage } from "@/components/ChatMessage";
+import { ChatInput } from "@/components/ChatInput";
+import {
+  DownloadProgress,
+  type DownloadState,
+} from "@/components/DownloadProgress";
+import { ModelManager } from "@/components/ModelManager";
+import { installLiteRtLogFilter } from "@/lib/suppressLiteRtLogs";
+import { MODEL_DIR_KEY, MODEL_FILENAME, MODEL_URL } from "@/lib/modelStorage";
+import { executeWebSearch } from "@/lib/webSearch";
+import { buildSearchQuery, needsWebSearch } from "@/lib/webSearchUtils";
+import {
+  buildSearchFallback,
+  buildSearchPrompt,
+  extractAnswerOnly,
+  isLikelyContextLimitError,
+  truncateText,
+  SEARCH_RETRY_MAX_CHARS,
+} from "@/lib/searchContext";
+import { trimConversationForSearch } from "@/lib/conversationTrim";
+import { GemAvatar } from "@/components/GemAvatar";
+
+const SYSTEM_PROMPT = `You are a helpful AI assistant with access to a web search tool.
+
+When the user asks about real-time or current information (weather, news, scores, prices, events happening today, etc.), you MUST respond with ONLY this exact format and nothing else:
+[SEARCH: "concise search query"]
+
+Examples:
+- User: "weather in Kolkata today" → [SEARCH: "Kolkata weather today"]
+- User: "latest news on AI" → [SEARCH: "latest AI news"]
+
+Do NOT say you lack internet access. Use [SEARCH: "..."] instead.
+For general knowledge that does not require current data, answer normally.`;
+
+type Message = { role: "user" | "assistant"; content: string };
+
+function getMessageText({ content }: LlmMessage): string {
+  if (typeof content === "string") return content;
+  return content?.[0]?.text ?? "";
+}
+
+function isAbortError(err: unknown): boolean {
+  return err instanceof DOMException && err.name === "AbortError";
+}
+
+async function cleanupPartialDownload(
+  dirHandle: FileSystemDirectoryHandle,
+  writable: FileSystemWritableFileStream | null,
+) {
+  await writable?.abort().catch(() => {});
+  await dirHandle.removeEntry(MODEL_FILENAME).catch(() => {});
+}
+
+async function downloadModelToFile(
+  dirHandle: FileSystemDirectoryHandle,
+  fileHandle: FileSystemFileHandle,
+  signal: AbortSignal,
+  onProgress: (state: DownloadState) => void,
+  onReader?: (reader: ReadableStreamDefaultReader<Uint8Array> | null) => void,
+) {
+  const response = await fetch(MODEL_URL, { signal });
+  if (!response.ok) {
+    throw new Error(`Download failed (${response.status})`);
+  }
+
+  const total = Number(response.headers.get("Content-Length")) || null;
+  onProgress({ progress: 0, received: 0, total });
+
+  const writable = await fileHandle.createWritable();
+  const reader = response.body?.getReader();
+  if (!reader) {
+    await writable.abort();
+    throw new Error("No response body");
+  }
+
+  onReader?.(reader);
+  let received = 0;
+
+  try {
+    while (true) {
+      if (signal.aborted) {
+        throw new DOMException("Download cancelled", "AbortError");
+      }
+
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      await writable.write(value);
+      received += value.length;
+      onProgress({
+        received,
+        total,
+        progress: total
+          ? Math.min(100, Math.round((received / total) * 100))
+          : 0,
+      });
+    }
+
+    await writable.close();
+  } catch (err) {
+    await cleanupPartialDownload(dirHandle, writable);
+    throw err;
+  } finally {
+    onReader?.(null);
+  }
+}
+
+const SUGGESTIONS = [
+  "Explain how WebGPU works",
+  "What is React 19?",
+  "Write a haiku about local AI",
+];
+
+function getReadinessBadge(
+  isReady: boolean,
+  download: DownloadState | null,
+  status: string,
+) {
+  if (isReady) {
+    return {
+      label: "Ready",
+      className:
+        "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
+    };
+  }
+
+  if (download) {
+    return {
+      label: "Downloading",
+      className:
+        "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+    };
+  }
+
+  const lower = status.toLowerCase();
+  if (lower.includes("error") || lower.includes("denied")) {
+    return {
+      label: "Error",
+      className: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
+    };
+  }
+
+  if (
+    lower.includes("loading") ||
+    lower.includes("checking") ||
+    lower.includes("downloading")
+  ) {
+    return {
+      label: "Loading",
+      className:
+        "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 animate-pulse",
+    };
+  }
+
+  return {
+    label: "Not Ready",
+    className:
+      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 animate-pulse",
+  };
+}
+
+async function streamText(
+  text: string,
+  onChunk: (partial: string) => void,
+  chunkSize = 3,
+  delayMs = 12,
+) {
+  for (let i = chunkSize; i <= text.length; i += chunkSize) {
+    onChunk(text.slice(0, i));
+    await new Promise((r) => setTimeout(r, delayMs));
+  }
+  onChunk(text);
+}
+
+export default function Home() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState("");
+  const [isReady, setIsReady] = useState(false);
+  const [status, setStatus] = useState("Waiting for directory selection...");
+  const [agentState, setAgentState] = useState<AgentState>("idle");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [streamingContent, setStreamingContent] = useState("");
+  const [download, setDownload] = useState<DownloadState | null>(null);
+  const [isCancellingDownload, setIsCancellingDownload] = useState(false);
+  const [showModelManager, setShowModelManager] = useState(false);
+  const [loadedModelFilename, setLoadedModelFilename] = useState<string | null>(
+    null,
+  );
+
+  const conversationRef = useRef<Conversation | null>(null);
+  const engineRef = useRef<Engine | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const downloadAbortRef = useRef<AbortController | null>(null);
+  const downloadReaderRef =
+    useRef<ReadableStreamDefaultReader<Uint8Array> | null>(null);
+  const downloadCancelledRef = useRef(false);
+
+  const scrollToBottom = useCallback(() => {
+    scrollRef.current?.scrollTo({
+      top: scrollRef.current.scrollHeight,
+      behavior: "smooth",
+    });
+  }, []);
+
+  useEffect(() => {
+    return installLiteRtLogFilter();
+  }, []);
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, agentState, streamingContent, scrollToBottom]);
+
+  const cancelDownload = useCallback(() => {
+    if (!downloadAbortRef.current) return;
+    downloadCancelledRef.current = true;
+    setIsCancellingDownload(true);
+    downloadAbortRef.current.abort();
+    void downloadReaderRef.current?.cancel().catch(() => {});
+  }, []);
+
+  const initializeLocalModel = async () => {
+    try {
+      let dirHandle = await get(MODEL_DIR_KEY);
+
+      if (!dirHandle) {
+        dirHandle = await (
+          window as unknown as {
+            showDirectoryPicker: (options?: {
+              mode?: "read" | "readwrite";
+            }) => Promise<FileSystemDirectoryHandle>;
+          }
+        ).showDirectoryPicker({ mode: "readwrite" });
+        await set(MODEL_DIR_KEY, dirHandle);
+      } else {
+        const permission = await dirHandle.requestPermission({
+          mode: "readwrite",
+        });
+        if (permission !== "granted") {
+          setStatus("Permission denied to access model folder.");
+          return;
+        }
+      }
+
+      setStatus("Checking folder for Gemma 4 E2B model...");
+      const fileHandle = await dirHandle.getFileHandle(MODEL_FILENAME, {
+        create: true,
+      });
+      let file = await fileHandle.getFile();
+
+      if (file.size === 0) {
+        setStatus("Downloading model...");
+        downloadCancelledRef.current = false;
+        setIsCancellingDownload(false);
+
+        const abortController = new AbortController();
+        downloadAbortRef.current = abortController;
+
+        try {
+          await downloadModelToFile(
+            dirHandle,
+            fileHandle,
+            abortController.signal,
+            setDownload,
+            (reader) => {
+              downloadReaderRef.current = reader;
+            },
+          );
+        } finally {
+          downloadAbortRef.current = null;
+          downloadReaderRef.current = null;
+          setDownload(null);
+          setIsCancellingDownload(false);
+        }
+
+        file = await fileHandle.getFile();
+      }
+
+      setStatus("Loading model into WebGPU...");
+      const engine = await Engine.create({
+        model: file.stream(),
+      });
+
+      engineRef.current = engine;
+      conversationRef.current = await engine.createConversation({
+        preface: {
+          messages: [
+            {
+              role: "system",
+              content: SYSTEM_PROMPT,
+            },
+          ],
+        },
+      });
+
+      setIsReady(true);
+      setLoadedModelFilename(MODEL_FILENAME);
+      setStatus("Ready");
+    } catch (err) {
+      setDownload(null);
+      setIsCancellingDownload(false);
+      downloadAbortRef.current = null;
+      downloadReaderRef.current = null;
+
+      if (isAbortError(err)) {
+        if (downloadCancelledRef.current) {
+          downloadCancelledRef.current = false;
+          setStatus("Download cancelled. Click “Set up model” to try again.");
+          return;
+        }
+        setStatus(
+          "Folder selection cancelled. Click “Set up model” to try again.",
+        );
+        return;
+      }
+      console.error(err);
+      setStatus("Error loading model. Check console.");
+    }
+  };
+
+  const synthesizeSearchAnswer = async (
+    conversation: Conversation,
+    userText: string,
+    searchResults: string,
+  ): Promise<string> => {
+    const prompt = buildSearchPrompt(userText, searchResults);
+    const response = await conversation.sendMessage({
+      role: "user",
+      content: prompt,
+    });
+    return getMessageText(response)
+      .replace(/\[SEARCH:.*?\]/g, "")
+      .trim();
+  };
+
+  const runSearchFlow = async (
+    conversation: Conversation,
+    userText: string,
+    query: string,
+  ): Promise<string> => {
+    setAgentState("deciding");
+    await new Promise((r) => setTimeout(r, 400));
+    setSearchQuery(query);
+    setAgentState("searching");
+
+    const searchResults = await executeWebSearch(query);
+
+    let activeConversation = conversation;
+    if (engineRef.current) {
+      activeConversation = await trimConversationForSearch(
+        engineRef.current,
+        conversation,
+      );
+      if (activeConversation !== conversation) {
+        conversationRef.current = activeConversation;
+      }
+    }
+
+    setAgentState("thinking");
+
+    try {
+      return await synthesizeSearchAnswer(
+        activeConversation,
+        userText,
+        searchResults,
+      );
+    } catch (err) {
+      if (!isLikelyContextLimitError(err)) {
+        console.error("Search synthesis failed:", err);
+        return buildSearchFallback(userText, searchResults);
+      }
+
+      const compactResults =
+        extractAnswerOnly(searchResults) ??
+        truncateText(searchResults, SEARCH_RETRY_MAX_CHARS);
+
+      try {
+        return await synthesizeSearchAnswer(
+          activeConversation,
+          userText,
+          compactResults,
+        );
+      } catch (retryErr) {
+        console.error("Search synthesis retry failed:", retryErr);
+        return buildSearchFallback(userText, searchResults);
+      }
+    }
+  };
+
+  const handleSend = async (text?: string) => {
+    const userText = (text ?? input).trim();
+    if (!userText || !conversationRef.current) return;
+
+    const conversation = conversationRef.current;
+
+    setInput("");
+    setMessages((prev) => [...prev, { role: "user", content: userText }]);
+    setAgentState("thinking");
+
+    let aiText = "";
+
+    try {
+      if (needsWebSearch(userText)) {
+        aiText = await runSearchFlow(
+          conversation,
+          userText,
+          buildSearchQuery(userText),
+        );
+      } else {
+        const response = await conversation.sendMessage({
+          role: "user",
+          content: userText,
+        });
+        aiText = getMessageText(response);
+
+        if (aiText.includes("[SEARCH:")) {
+          const match = aiText.match(/\[SEARCH:\s*"(.*?)"\]/);
+          const query = match ? match[1] : buildSearchQuery(userText);
+          aiText = await runSearchFlow(conversation, userText, query);
+        }
+      }
+
+      aiText = aiText.replace(/\[SEARCH:.*?\]/g, "").trim();
+      if (!aiText) {
+        aiText =
+          "I couldn't generate a response. Please try asking again in a different way.";
+      }
+
+      setAgentState("composing");
+      setStreamingContent("");
+
+      await streamText(aiText, setStreamingContent);
+      setMessages((prev) => [...prev, { role: "assistant", content: aiText }]);
+    } catch (err) {
+      console.error("Message handling failed:", err);
+      const fallback =
+        "Something went wrong while generating a response. Please try again.";
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: fallback },
+      ]);
+    } finally {
+      setStreamingContent("");
+      setAgentState("idle");
+      setSearchQuery("");
+    }
+  };
+
+  const handleModelDeleted = (filename: string) => {
+    if (loadedModelFilename !== filename) return;
+
+    conversationRef.current = null;
+    engineRef.current = null;
+    setIsReady(false);
+    setLoadedModelFilename(null);
+    setMessages([]);
+    setStatus("Model deleted. Click “Set up model” to download again.");
+  };
+
+  const isBusy = agentState !== "idle";
+  const readiness = getReadinessBadge(isReady, download, status);
+
+  return (
+    <div className="flex flex-col h-dvh bg-[var(--background)]">
+      {/* Header */}
+      <header className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-gray-200/80 dark:border-gray-800">
+        <div className="flex items-center gap-3">
+          <GemAvatar />
+          <div>
+            <h1 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+              Gemma
+            </h1>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{status}</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${readiness.className}`}
+          >
+            {readiness.label}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowModelManager(true)}
+            className="rounded-full border border-gray-200 dark:border-gray-700 px-4 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+          >
+            Models
+          </button>
+          {!isReady && !download && (
+            <button
+              onClick={initializeLocalModel}
+              className="rounded-full bg-gray-900 dark:bg-gray-100 px-4 py-1.5 text-sm font-medium text-white dark:text-gray-900 hover:opacity-90 transition-opacity"
+            >
+              Set up model
+            </button>
+          )}
+        </div>
+      </header>
+
+      <ModelManager
+        open={showModelManager}
+        onClose={() => setShowModelManager(false)}
+        loadedModelFilename={loadedModelFilename}
+        onModelDeleted={handleModelDeleted}
+      />
+
+      {/* Messages */}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto">
+        <div className="max-w-3xl mx-auto px-4 py-8 flex flex-col gap-8">
+          {download ? (
+            <DownloadProgress
+              progress={download.progress}
+              received={download.received}
+              total={download.total}
+              onCancel={cancelDownload}
+              isCancelling={isCancellingDownload}
+            />
+          ) : messages.length === 0 && !isBusy ? (
+            <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in">
+              <div className="mb-6">
+                <div className="size-16 rounded-full bg-gradient-to-br from-blue-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg mx-auto">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="size-8"
+                    fill="currentColor"
+                  >
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+              </div>
+              <h2 className="text-3xl font-normal text-gray-800 dark:text-gray-100 mb-2">
+                Hello
+              </h2>
+              <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-sm">
+                Ask me anything. Everything runs locally on your machine.
+              </p>
+              <div className="flex flex-wrap gap-2 justify-center">
+                {SUGGESTIONS.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => handleSend(s)}
+                    disabled={!isReady}
+                    className="rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {messages.map((msg, idx) => (
+            <ChatMessage key={idx} role={msg.role} content={msg.content} />
+          ))}
+
+          {isBusy && agentState !== "composing" && (
+            <AgentStatus
+              state={agentState as Exclude<AgentState, "idle">}
+              searchQuery={searchQuery}
+            />
+          )}
+
+          {agentState === "composing" && streamingContent && (
+            <ChatMessage
+              role="assistant"
+              content={streamingContent}
+              isStreaming
+            />
+          )}
+        </div>
+      </div>
+
+      {/* Input */}
+      <div className="shrink-0 border-t border-gray-200/80 dark:border-gray-800 bg-[var(--background)] pt-4">
+        <ChatInput
+          value={input}
+          onChange={setInput}
+          onSend={() => handleSend()}
+          disabled={!isReady}
+          agentState={agentState}
+        />
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
+</file>
+
+<file path="CLAUDE.md">
+@AGENTS.md
+</file>
+
+<file path="eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin",
+          },
+          {
+            key: "Cross-Origin-Embedder-Policy",
+            value: "credentialless",
+          },
+        ],
+      },
+    ];
+  },
+};
+
+export default nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "local-gemma-agent",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@litert-lm/core": "^0.13.1",
+    "idb-keyval": "^6.2.5",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="pnpm-workspace.yaml">
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
+</file>
+
+<file path="postcss.config.mjs">
+const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;
+</file>
+
+<file path="README.md">
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+</files>
