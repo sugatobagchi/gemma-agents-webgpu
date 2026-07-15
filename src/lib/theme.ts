@@ -2,9 +2,18 @@ export const THEME_STORAGE_KEY = "gemma-theme";
 
 export type Theme = "light" | "dark";
 
+type ThemeListener = () => void;
+const themeListeners = new Set<ThemeListener>();
+
+export function subscribeTheme(listener: ThemeListener) {
+  themeListeners.add(listener);
+  return () => themeListeners.delete(listener);
+}
+
 export function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
   localStorage.setItem(THEME_STORAGE_KEY, theme);
+  themeListeners.forEach((listener) => listener());
 }
 
 export function readStoredTheme(): Theme | null {

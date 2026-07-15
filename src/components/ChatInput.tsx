@@ -22,7 +22,7 @@ export function ChatInput({
   const isBusy = agentState !== "idle";
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-4 pb-6">
+    <div className="w-full max-w-3xl mx-auto px-3 sm:px-4 pb-4 sm:pb-6">
       <div
         className={`flex items-center gap-2 rounded-full border bg-white dark:bg-gray-900 px-2 py-2 shadow-lg shadow-gray-200/50 dark:shadow-none transition-all ${
           isBusy
@@ -42,7 +42,8 @@ export function ChatInput({
           }}
           disabled={disabled || isBusy}
           placeholder={isBusy ? "Gemma is responding..." : placeholder}
-          className="flex-1 bg-transparent px-4 py-2.5 text-[15px] text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 outline-none disabled:cursor-not-allowed"
+          className="flex-1 min-w-0 bg-transparent px-3 sm:px-4 py-2.5 text-base sm:text-[15px] text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 outline-none disabled:cursor-not-allowed"
+          suppressHydrationWarning
         />
         <button
           onClick={onSend}
