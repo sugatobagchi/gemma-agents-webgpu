@@ -53,7 +53,28 @@ function writeStore(store: CacheStore): void {
 export function getCachedPrompt(prompt: string): string | null {
   const key = normalizePrompt(prompt);
   if (!key) return null;
-  return readStore()[key]?.answer ?? null;
+
+  const store = readStore();
+  const answer = store[key]?.answer ?? null;
+  if (!answer || looksLikeCachedRefusal(answer)) {
+    if (answer) {
+      delete store[key];
+      try {
+        writeStore(store);
+      } catch {
+        // Ignore quota and private-mode failures.
+      }
+    }
+    return null;
+  }
+
+  return answer;
+}
+
+function looksLikeCachedRefusal(answer: string): boolean {
+  return /do not have access|don't have access|cannot tell you|can't tell you|knowledge cutoff|future events/i.test(
+    answer,
+  );
 }
 
 const UNCACHEABLE_PREFIXES = [
@@ -68,6 +89,7 @@ export function setCachedPrompt(prompt: string, answer: string): void {
   const trimmed = answer.trim();
   if (!key || !trimmed || typeof window === "undefined") return;
   if (UNCACHEABLE_PREFIXES.some((prefix) => trimmed.startsWith(prefix))) return;
+  if (looksLikeCachedRefusal(trimmed)) return;
 
   try {
     const store = readStore();

@@ -19,7 +19,11 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { installLiteRtLogFilter } from "@/lib/suppressLiteRtLogs";
 import { MODEL_DIR_KEY, MODEL_FILENAME, MODEL_URL } from "@/lib/modelStorage";
 import { executeWebSearch } from "@/lib/webSearch";
-import { buildSearchQuery, needsWebSearch } from "@/lib/webSearchUtils";
+import {
+  buildSearchQuery,
+  looksLikeKnowledgeRefusal,
+  needsWebSearch,
+} from "@/lib/webSearchUtils";
 import {
   buildSearchFallback,
   buildSearchPrompt,
@@ -41,14 +45,15 @@ type Props = {
 
 const SYSTEM_PROMPT = `You are a helpful AI assistant with access to a web search tool.
 
-When the user asks about real-time or current information (weather, news, scores, prices, events happening today, etc.), you MUST respond with ONLY this exact format and nothing else:
+When the user asks about real-time or current information (weather, news, scores, prices, sports results, who won a recent event, anything about 2024 or later), you MUST respond with ONLY this exact format and nothing else:
 [SEARCH: "concise search query"]
 
 Examples:
 - User: "weather in Kolkata today" → [SEARCH: "Kolkata weather today"]
 - User: "latest news on AI" → [SEARCH: "latest AI news"]
+- User: "who won IPL 2026" → [SEARCH: "IPL 2026 winner"]
 
-Do NOT say you lack internet access. Use [SEARCH: "..."] instead.
+Do NOT say you lack internet access or cannot know future or recent events. Use [SEARCH: "..."] instead.
 For general knowledge that does not require current data, answer normally.`;
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -126,7 +131,7 @@ async function downloadModelToFile(
 
 const SUGGESTIONS = [
   "Explain how WebGPU works",
-  "What is React 19?",
+  "Who won IPL 2026?",
   "Write a haiku about local AI",
 ];
 
@@ -478,7 +483,10 @@ export function ChatApp({ isMobileDevice }: Props) {
         });
         aiText = getMessageText(response);
 
-        if (aiText.includes("[SEARCH:")) {
+        if (
+          aiText.includes("[SEARCH:") ||
+          looksLikeKnowledgeRefusal(aiText)
+        ) {
           const match = aiText.match(/\[SEARCH:\s*"(.*?)"\]/);
           const query = match ? match[1] : buildSearchQuery(userText);
           aiText = await runSearchFlow(conversation, userText, query);
