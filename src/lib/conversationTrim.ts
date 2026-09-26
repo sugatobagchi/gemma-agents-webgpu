@@ -1,5 +1,26 @@
-import type { Conversation, Engine } from "@litert-lm/core";
+import type { Conversation, Engine, Message } from "@litert-lm/core";
 import { MAX_HISTORY_TURNS_BEFORE_SEARCH } from "@/lib/searchContext";
+
+export async function appendCachedExchange(
+  engine: Engine,
+  conversation: Conversation,
+  userText: string,
+  assistantText: string,
+): Promise<Conversation> {
+  const history = conversation.getHistory();
+  const exchange: Message[] = [
+    { role: "user", content: userText },
+    { role: "assistant", content: assistantText },
+  ];
+
+  await conversation.delete();
+
+  return engine.createConversation({
+    preface: {
+      messages: [...history, ...exchange],
+    },
+  });
+}
 
 export async function trimConversationForSearch(
   engine: Engine,

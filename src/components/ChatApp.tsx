@@ -28,7 +28,11 @@ import {
   truncateText,
   SEARCH_RETRY_MAX_CHARS,
 } from "@/lib/searchContext";
-import { trimConversationForSearch } from "@/lib/conversationTrim";
+import {
+  appendCachedExchange,
+  trimConversationForSearch,
+} from "@/lib/conversationTrim";
+import { getCachedPrompt, setCachedPrompt } from "@/lib/promptCache";
 import { GemAvatar } from "@/components/GemAvatar";
 
 type Props = {
@@ -422,6 +426,40 @@ export function ChatApp({ isMobileDevice }: Props) {
 
     setInput("");
     setMessages((prev) => [...prev, { role: "user", content: userText }]);
+
+    const cached = getCachedPrompt(userText);
+    if (cached && engineRef.current) {
+      try {
+        setAgentState("thinking");
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        setAgentState("composing");
+        setStreamingContent("");
+        await streamText(cached, setStreamingContent);
+        setMessages((prev) => [...prev, { role: "assistant", content: cached }]);
+
+        const next = await appendCachedExchange(
+          engineRef.current,
+          conversation,
+          userText,
+          cached,
+        );
+        conversationRef.current = next;
+      } catch (err) {
+        console.error("Cached reply failed:", err);
+        const fallback =
+          "Something went wrong while generating a response. Please try again.";
+        setMessages((prev) => [
+          ...prev,
+          { role: "assistant", content: fallback },
+        ]);
+      } finally {
+        setStreamingContent("");
+        setAgentState("idle");
+        setSearchQuery("");
+      }
+      return;
+    }
+
     setAgentState("thinking");
 
     let aiText = "";
@@ -458,6 +496,7 @@ export function ChatApp({ isMobileDevice }: Props) {
 
       await streamText(aiText, setStreamingContent);
       setMessages((prev) => [...prev, { role: "assistant", content: aiText }]);
+      setCachedPrompt(userText, aiText);
     } catch (err) {
       console.error("Message handling failed:", err);
       const fallback =
